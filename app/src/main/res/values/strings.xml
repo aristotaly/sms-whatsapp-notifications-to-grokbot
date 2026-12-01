@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">notificationsToGrokbot</string>
+    <string name="notif_title">Monitor active</string>
+    <string name="notif_text">Listening for messages. Nothing is sent or answered.</string>
+    <string name="notif_channel">Monitor</string>
+    <string name="notif_channel_desc">Persistent notice while monitoring is on</string>
+
+    <string name="tab_status">Status</string>
+    <string name="tab_filters">Filters</string>
+    <string name="tab_connection">Connection</string>
+
+    <string name="lang_system">System</string>
+    <string name="lang_en">English</string>
+    <string name="lang_he">עברית</string>
+
+    <string name="status_on">Monitoring is on</string>
+    <string name="status_off">Monitoring is off</string>
+    <string name="status_body">SMS and WhatsApp notification previews can be posted to your assistant. This app never sends, replies, or deletes messages.</string>
+    <string name="toggle_monitoring">Monitoring</string>
+    <string name="never_sends">Does not send, reply, or delete.</string>
+    <string name="rcs_note">RCS chats often do not arrive as SMS. That limit is expected.</string>
+    <string name="wa_coverage_note">WhatsApp coverage is the notification preview only. Muted chats do not appear.</string>
+
+    <string name="checklist_title">Before the first message</string>
+    <string name="perm_post">Notifications</string>
+    <string name="perm_post_desc">Lets the persistent monitor notice stay on screen.</string>
+    <string name="perm_sms">SMS permission</string>
+    <string name="perm_sms_desc">Reads SMS as they arrive. Older history is not read.</string>
+    <string name="perm_contacts">Contacts</string>
+    <string name="perm_contacts_desc">Optional. Used for display names and for the unknown-number, contact, group, and business filters.</string>
+    <string name="perm_listener">Notification access</string>
+    <string name="perm_listener_desc">Required for WhatsApp and WhatsApp Business. Only the notification text is read.</string>
+    <string name="perm_battery">Battery optimization</string>
+    <string name="perm_battery_desc">Turn optimization off so the phone is less likely to stop the monitor. On Galaxy, also set this app to Unrestricted or add it to Never sleeping apps.</string>
+    <string name="perm_token">Webhook secret</string>
+    <string name="perm_token_desc">Paste the Bearer secret from your Grok Bot routine on the Connection tab. It stays encrypted on this phone.</string>
+    <string name="battery_extra">On Galaxy: Settings, Battery, Background usage limits, Never sleeping apps.</string>
+
+    <string name="action_grant">Grant</string>
+    <string name="action_open">Open</string>
+    <string name="action_turn_off">Turn off</string>
+    <string name="action_battery_list">Battery settings</string>
+    <string name="state_ok">Allowed</string>
+    <string name="state_missing">Missing</string>
+    <string name="settings_app">App settings</string>
+    <string name="failed_to_open">Could not open that screen.</string>
+    <string name="sms_denied">SMS permission was denied. You can allow it in app settings.</string>
+    <string name="contacts_denied">Contacts permission was denied. You can allow it in app settings.</string>
+    <string name="notifs_denied">Notification permission was denied.</string>
+
+    <string name="restrictions_title">Active restrictions</string>
+    <string name="restrictions_none">No restriction is on. Messages are forwarded until you enable a filter.</string>
+    <string name="restriction_sms_off">SMS off</string>
+    <string name="restriction_wa_off">WhatsApp off</string>
+    <string name="restriction_unknown">Unknown numbers</string>
+    <string name="restriction_links">Links</string>
+    <string name="restriction_business">Business</string>
+    <string name="restriction_keywords">Keywords</string>
+    <string name="restriction_allow">Allowlist</string>
+    <string name="restriction_block">Blocklist</string>
+    <string name="restriction_group_allow">Allowed groups</string>
+    <string name="restriction_group_block">Blocked groups</string>
+    <string name="restriction_wa_type">WhatsApp chat type</string>
+    <string name="restriction_quiet">Quiet hours</string>
+
+    <string name="recent_title">Recent</string>
+    <string name="recent_empty">Nothing yet. Messages show up here after they are forwarded or held by a filter.</string>
+    <string name="recent_forwarded">Forwarded</string>
+    <string name="recent_held">Held</string>
+    <string name="clear_log">Clear</string>
+    <string name="source_sms">SMS</string>
+    <string name="source_wa">WhatsApp</string>
+    <string name="log_http">HTTP %1$d</string>
+
+    <string name="cat_unknown">Unknown</string>
+    <string name="cat_link">Link</string>
+    <string name="cat_business">Business</string>
+    <string name="cat_keyword">Keyword</string>
+    <string name="cat_group">Group</string>
+    <string name="cat_direct">Direct</string>
+
+    <string name="hold_channel">Channel is off</string>
+    <string name="hold_block_contact">Blocked contact</string>
+    <string name="hold_block_group">Blocked group</string>
+    <string name="hold_allow">Not on the allowlist</string>
+    <string name="hold_allow_group">Not in an allowed group</string>
+    <string name="hold_unknown">Unknown number</string>
+    <string name="hold_not_unknown">Not an unknown number</string>
+    <string name="hold_link">Contains a link</string>
+    <string name="hold_no_link">No link</string>
+    <string name="hold_business">Business sender</string>
+    <string name="hold_not_business">Not a business sender</string>
+    <string name="hold_keyword">Keyword matched</string>
+    <string name="hold_no_keyword">No keyword</string>
+    <string name="hold_wa_direct">Not a 1:1 chat</string>
+    <string name="hold_wa_group">Not a group chat</string>
+    <string name="hold_quiet_out">Outside quiet hours</string>
+    <string name="hold_quiet_in">Inside quiet hours</string>
+    <string name="hold_no_token">Missing token</string>
+    <string name="hold_bad_url">Invalid webhook URL</string>
+    <string name="hold_http">Send failed</string>
+
+    <string name="connection_intro">Paste the webhook URL from your Grok Bot routine, then paste its Bearer secret. The URL starts empty. Neither value is saved in the app or written to the log.</string>
+    <string name="connection_url">Grok Bot webhook URL</string>
+    <string name="connection_token">Bearer secret</string>
+    <string name="connection_token_hint">Paste the routine secret</string>
+    <string name="connection_token_saved">A token is saved on this phone.</string>
+    <string name="connection_token_missing">No token saved yet.</string>
+    <string name="connection_save">Save</string>
+    <string name="connection_clear">Remove token</string>
+    <string name="connection_test">Send test</string>
+    <string name="connection_test_note">The test posts one sample and ignores filters.</string>
+    <string name="connection_privacy">The token is stored with EncryptedSharedPreferences and is not written to the log.</string>
+    <string name="connection_test_body">notificationsToGrokbot test</string>
+    <string name="url_invalid">Enter an https URL.</string>
+    <string name="saved">Saved</string>
+    <string name="token_removed">Token removed</string>
+    <string name="test_sending">Sending…</string>
+    <string name="test_ok">Test sent (HTTP %1$d).</string>
+    <string name="test_fail">Test failed: %1$s</string>
+    <string name="secure_store_failed">Encrypted storage is unavailable on this phone, so the token cannot be saved.</string>
+
+    <string name="filters_intro">Every filter is off until you turn it on. Nothing is dropped before that.</string>
+    <string name="channels_title">Channels</string>
+    <string name="channel_sms">SMS</string>
+    <string name="channel_wa">WhatsApp and WhatsApp Business</string>
+    <string name="channels_help">Both channels stay on until you turn one off.</string>
+
+    <string name="mode_off">Off</string>
+    <string name="mode_exclude">Do not forward</string>
+    <string name="mode_only">Only these</string>
+
+    <string name="allow_title">Only these contacts</string>
+    <string name="allow_help">When this is on, a message is forwarded only if the sender is one of the people you pick from the address book.</string>
+    <string name="block_title">Block these contacts</string>
+    <string name="block_help">When this is on, messages from these people are never forwarded.</string>
+    <string name="pick_contacts">Choose from contacts</string>
+    <string name="manual_add">Add a name or number</string>
+    <string name="add">Add</string>
+    <string name="remove">Remove</string>
+    <string name="none_selected">None selected</string>
+    <string name="warn_empty_allow">The list is empty, so every message will be held while this is on.</string>
+    <string name="selected_count">%1$d selected</string>
+
+    <string name="groups_title">Contact groups</string>
+    <string name="groups_help">Groups from the phone address book. This is separate from WhatsApp group chats.</string>
+    <string name="groups_allow">Only these groups</string>
+    <string name="groups_block">Block these groups</string>
+    <string name="groups_empty">No contact groups were found, so the group controls are hidden.</string>
+    <string name="groups_unavailable">This phone did not return contact groups, so that control is hidden.</string>
+    <string name="groups_need_permission">Contacts permission is required to read groups.</string>
+    <string name="warn_empty_group_allow">No group is selected, so every message will be held while this is on.</string>
+
+    <string name="unknown_title">Unknown numbers</string>
+    <string name="unknown_help">SMS from numbers that are not in your contacts, and WhatsApp when the title or sender can be matched to a name or number. Requires contacts permission. Someone on your business list is treated as business, not as unknown.</string>
+
+    <string name="links_title">Messages with links</string>
+    <string name="links_help">Matches http, https, and bare domains in the SMS body or the notification text.</string>
+
+    <string name="business_title">Business senders</string>
+    <string name="business_help">WhatsApp Business, SMS from letter sender IDs or short codes of 3 to 6 digits, and anyone you add below. A business-list match is classified as business even if another filter would also match. Business accounts inside regular WhatsApp count when you add them here.</string>
+    <string name="business_list">Business list</string>
+    <string name="business_add_hint">Name or number</string>
+
+    <string name="keywords_title">Keywords</string>
+    <string name="keywords_help">Matches when the text contains any phrase you add. Not tied to one language. Letter case is ignored.</string>
+    <string name="keywords_add_hint">Phrase</string>
+    <string name="keyword_list">Phrases</string>
+    <string name="warn_empty_keywords">There are no phrases, so Only these will hold every message.</string>
+
+    <string name="wa_type_title">WhatsApp chat type</string>
+    <string name="wa_type_help">Uses the notification flag for a 1:1 chat or a group. If a notification does not say which it is, the message is still forwarded.</string>
+    <string name="wa_direct">Only 1:1</string>
+    <string name="wa_group">Only groups</string>
+
+    <string name="quiet_title">Quiet hours</string>
+    <string name="quiet_help">Uses the phone local time. A window that crosses midnight, such as 22:00 to 07:00, works. If both times match, the window is the whole day.</string>
+    <string name="quiet_only">Only during</string>
+    <string name="quiet_pause">Pause during</string>
+    <string name="quiet_start">Start</string>
+    <string name="quiet_end">End</string>
+    <string name="quiet_same">Start and end match, so the window covers the whole day.</string>
+
+    <string name="search_contacts">Search contacts</string>
+    <string name="picker_title">Choose contacts</string>
+    <string name="picker_done">Done</string>
+    <string name="picker_cancel">Cancel</string>
+    <string name="no_contacts">No contacts match.</string>
+    <string name="contacts_permission_needed">Contacts permission is required to open the address book.</string>
+    <string name="dir_loading">Loading contacts…</string>
+    <string name="cd_monitoring">Monitoring switch</string>
+    <string name="cd_language">App language</string>
+</resources>

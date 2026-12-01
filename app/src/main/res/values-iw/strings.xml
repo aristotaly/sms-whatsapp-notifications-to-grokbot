@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">notificationsToGrokbot</string>
+    <string name="notif_title">מוניטור פעיל</string>
+    <string name="notif_text">מאזין להודעות. לא שולח ולא עונה.</string>
+    <string name="notif_channel">ניטור</string>
+    <string name="notif_channel_desc">התראה קבועה בזמן שהניטור פועל</string>
+
+    <string name="tab_status">מצב</string>
+    <string name="tab_filters">מסננים</string>
+    <string name="tab_connection">חיבור</string>
+
+    <string name="lang_system">מערכת</string>
+    <string name="lang_en">English</string>
+    <string name="lang_he">עברית</string>
+
+    <string name="status_on">הניטור פועל</string>
+    <string name="status_off">הניטור כבוי</string>
+    <string name="status_body">תצוגה מקדימה של SMS ושל התראות וואטסאפ יכולה להישלח לעוזר שלך. האפליקציה לא שולחת, לא עונה ולא מוחקת הודעות.</string>
+    <string name="toggle_monitoring">ניטור</string>
+    <string name="never_sends">לא שולחת, לא עונה ולא מוחקת.</string>
+    <string name="rcs_note">הודעות RCS לא תמיד מגיעות כ-SMS. זו מגבלה צפויה.</string>
+    <string name="wa_coverage_note">וואטסאפ מכוסה רק דרך התראה שמופיעה. שיחות מושתקות לא יופיעו.</string>
+
+    <string name="checklist_title">לפני ההודעה הראשונה</string>
+    <string name="perm_post">התראות</string>
+    <string name="perm_post_desc">כדי שההתראה הקבועה מוניטור פעיל תישאר על המסך.</string>
+    <string name="perm_sms">הרשאת SMS</string>
+    <string name="perm_sms_desc">קורא SMS ברגע שהם מגיעים. היסטוריה ישנה לא נקראת.</string>
+    <string name="perm_contacts">אנשי קשר</string>
+    <string name="perm_contacts_desc">רשות. משמשת לשם התצוגה ולמסננים: מספר לא מוכר, אנשי קשר, קבוצות ועסקים.</string>
+    <string name="perm_listener">גישה להתראות</string>
+    <string name="perm_listener_desc">נדרשת לוואטסאפ ולוואטסאפ ביזנס. נקרא רק את טקסט ההתראה.</string>
+    <string name="perm_battery">אופטימיזציית סוללה</string>
+    <string name="perm_battery_desc">כבו את האופטימיזציה כדי שהטלפון לא יעצור את הניטור. בגלקסי כדאי גם לסמן ללא הגבלה, או להוסיף לאפליקציות שלא נרדמות.</string>
+    <string name="perm_token">סוד הוובהוק</string>
+    <string name="perm_token_desc">הדביקו את סוד ה-Bearer משגרת Grok Bot בלשונית החיבור. הוא נשמר מוצפן בטלפון הזה בלבד.</string>
+    <string name="battery_extra">בגלקסי: הגדרות, סוללה, הגבלת שימוש ברקע, אפליקציות שלא נרדמות.</string>
+
+    <string name="action_grant">אשר</string>
+    <string name="action_open">פתח</string>
+    <string name="action_turn_off">כבה</string>
+    <string name="action_battery_list">הגדרות סוללה</string>
+    <string name="state_ok">תקין</string>
+    <string name="state_missing">חסר</string>
+    <string name="settings_app">הגדרות האפליקציה</string>
+    <string name="failed_to_open">לא ניתן לפתוח את המסך הזה.</string>
+    <string name="sms_denied">הרשאת ה-SMS נדחתה. אפשר לאשר אותה בהגדרות.</string>
+    <string name="contacts_denied">הרשאת אנשי הקשר נדחתה. אפשר לאשר אותה בהגדרות.</string>
+    <string name="notifs_denied">הרשאת ההתראות נדחתה.</string>
+
+    <string name="restrictions_title">הגבלות פעילות</string>
+    <string name="restrictions_none">אין הגבלה פעילה. הודעות מועברות עד שמפעילים מסנן.</string>
+    <string name="restriction_sms_off">SMS כבוי</string>
+    <string name="restriction_wa_off">וואטסאפ כבוי</string>
+    <string name="restriction_unknown">מספרים לא מוכרים</string>
+    <string name="restriction_links">קישורים</string>
+    <string name="restriction_business">עסקים</string>
+    <string name="restriction_keywords">מילות מפתח</string>
+    <string name="restriction_allow">רשימת מותרים</string>
+    <string name="restriction_block">רשימת חסומים</string>
+    <string name="restriction_group_allow">קבוצות מותרות</string>
+    <string name="restriction_group_block">קבוצות חסומות</string>
+    <string name="restriction_wa_type">סוג שיחת וואטסאפ</string>
+    <string name="restriction_quiet">שעות שקטות</string>
+
+    <string name="recent_title">אחרונות</string>
+    <string name="recent_empty">עדיין אין כלום. הודעות יופיעו כאן אחרי שהועברו או שמסנן עצר אותן.</string>
+    <string name="recent_forwarded">הועבר</string>
+    <string name="recent_held">נעצר</string>
+    <string name="clear_log">נקה</string>
+    <string name="source_sms">SMS</string>
+    <string name="source_wa">וואטסאפ</string>
+    <string name="log_http">HTTP %1$d</string>
+
+    <string name="cat_unknown">לא מוכר</string>
+    <string name="cat_link">קישור</string>
+    <string name="cat_business">עסק</string>
+    <string name="cat_keyword">מילת מפתח</string>
+    <string name="cat_group">קבוצה</string>
+    <string name="cat_direct">אישי</string>
+
+    <string name="hold_channel">הערוץ כבוי</string>
+    <string name="hold_block_contact">איש קשר חסום</string>
+    <string name="hold_block_group">קבוצה חסומה</string>
+    <string name="hold_allow">לא ברשימת המותרים</string>
+    <string name="hold_allow_group">לא בקבוצה מותרת</string>
+    <string name="hold_unknown">מספר לא מוכר</string>
+    <string name="hold_not_unknown">לא מספר לא מוכר</string>
+    <string name="hold_link">יש קישור</string>
+    <string name="hold_no_link">אין קישור</string>
+    <string name="hold_business">שולח עסקי</string>
+    <string name="hold_not_business">לא שולח עסקי</string>
+    <string name="hold_keyword">מילת מפתח</string>
+    <string name="hold_no_keyword">בלי מילת המפתח</string>
+    <string name="hold_wa_direct">לא שיחה אישית</string>
+    <string name="hold_wa_group">לא קבוצה</string>
+    <string name="hold_quiet_out">מחוץ לשעות</string>
+    <string name="hold_quiet_in">בתוך השעות השקטות</string>
+    <string name="hold_no_token">חסר אסימון</string>
+    <string name="hold_bad_url">כתובת לא תקינה</string>
+    <string name="hold_http">השליחה נכשלה</string>
+
+    <string name="connection_intro">הדביקו את כתובת הוובהוק משגרת Grok Bot, ואז את סוד ה-Bearer שלה. הכתובת מתחילה ריקה. שני הערכים לא נשמרים באפליקציה ולא נכתבים ללוג.</string>
+    <string name="connection_url">כתובת הוובהוק של Grok Bot</string>
+    <string name="connection_token">סוד Bearer</string>
+    <string name="connection_token_hint">הדביקו את סוד השגרה</string>
+    <string name="connection_token_saved">אסימון שמור במכשיר.</string>
+    <string name="connection_token_missing">עדיין אין אסימון.</string>
+    <string name="connection_save">שמירה</string>
+    <string name="connection_clear">מחיקת אסימון</string>
+    <string name="connection_test">שליחת בדיקה</string>
+    <string name="connection_test_note">הבדיקה שולחת אירוע אחד בלי מסננים.</string>
+    <string name="connection_privacy">האסימון נשמר ב-EncryptedSharedPreferences ולא נכתב ללוג.</string>
+    <string name="connection_test_body">notificationsToGrokbot test</string>
+    <string name="url_invalid">צריך כתובת https.</string>
+    <string name="saved">נשמר</string>
+    <string name="token_removed">האסימון נמחק</string>
+    <string name="test_sending">שולח…</string>
+    <string name="test_ok">הבדיקה נשלחה (HTTP %1$d).</string>
+    <string name="test_fail">הבדיקה נכשלה: %1$s</string>
+    <string name="secure_store_failed">האחסון המוצפן לא זמין במכשיר הזה, ולכן אי אפשר לשמור את האסימון.</string>
+
+    <string name="filters_intro">כל המסננים כבויים עד שמפעילים אותם. שום הודעה לא נעצרת לפני כן.</string>
+    <string name="channels_title">ערוצים</string>
+    <string name="channel_sms">SMS</string>
+    <string name="channel_wa">וואטסאפ ווואטסאפ ביזנס</string>
+    <string name="channels_help">שני הערוצים פועלים עד שתכבו אחד מהם.</string>
+
+    <string name="mode_off">כבוי</string>
+    <string name="mode_exclude">אל תעביר</string>
+    <string name="mode_only">רק אלה</string>
+
+    <string name="allow_title">רק אנשי הקשר האלה</string>
+    <string name="allow_help">כשהמתג דלוק, מועברת רק הודעה מהאנשים שבחרתם מפנקס הכתובות.</string>
+    <string name="block_title">חסימת אנשי קשר</string>
+    <string name="block_help">כשהמתג דלוק, הודעות מהאנשים האלה לא מועברות אף פעם.</string>
+    <string name="pick_contacts">בחירה מאנשי הקשר</string>
+    <string name="manual_add">הוספת שם או מספר</string>
+    <string name="add">הוספה</string>
+    <string name="remove">הסרה</string>
+    <string name="none_selected">לא נבחרו</string>
+    <string name="warn_empty_allow">הרשימה ריקה, ולכן כל ההודעות ייעצרו כל עוד המתג דלוק.</string>
+    <string name="selected_count">%1$d נבחרו</string>
+
+    <string name="groups_title">קבוצות אנשי קשר</string>
+    <string name="groups_help">קבוצות מפנקס הכתובות של הטלפון. זה נפרד מקבוצות וואטסאפ.</string>
+    <string name="groups_allow">רק הקבוצות האלה</string>
+    <string name="groups_block">חסימת הקבוצות האלה</string>
+    <string name="groups_empty">לא נמצאו קבוצות אנשי קשר, ולכן בקרת הקבוצות מוסתרת.</string>
+    <string name="groups_unavailable">המכשיר לא החזיר קבוצות אנשי קשר, ולכן הבקרה הזו מוסתרת.</string>
+    <string name="groups_need_permission">כדי לקרוא קבוצות צריך הרשאת אנשי קשר.</string>
+    <string name="warn_empty_group_allow">לא נבחרה קבוצה, ולכן כל ההודעות ייעצרו כל עוד המתג דלוק.</string>
+
+    <string name="unknown_title">מספרים לא מוכרים</string>
+    <string name="unknown_help">SMS ממספר שלא נמצא באנשי הקשר, ווואטסאפ כשאפשר לזהות את הכותרת או השולח. דורש הרשאת אנשי קשר. מי שנמצא ברשימת העסקים נספר כעסק ולא כלא מוכר.</string>
+
+    <string name="links_title">הודעות עם קישורים</string>
+    <string name="links_help">מזהה http, https וגם דומיין חשוף בגוף ה-SMS או בטקסט ההתראה.</string>
+
+    <string name="business_title">שולחים עסקיים</string>
+    <string name="business_help">וואטסאפ ביזנס, SMS מזהות אותיות או מקוד קצר של 3 עד 6 ספרות, וכל מי שתוסיפו כאן. התאמה לרשימה מסווגת את ההודעה כעסק גם אם מסנן אחר היה תופס אותה. חשבון עסקי בתוך וואטסאפ הרגיל נספר כשמוסיפים אותו לרשימה.</string>
+    <string name="business_list">רשימת עסקים</string>
+    <string name="business_add_hint">שם או מספר</string>
+
+    <string name="keywords_title">מילות מפתח</string>
+    <string name="keywords_help">התאמה אם הטקסט מכיל אחד מהביטויים שתוסיפו. לא קשור לשפה אחת. בלי הבחנה בין אותיות גדולות לקטנות.</string>
+    <string name="keywords_add_hint">ביטוי</string>
+    <string name="keyword_list">ביטויים</string>
+    <string name="warn_empty_keywords">אין ביטויים, ולכן המצב רק אלה יעצור כל הודעה.</string>
+
+    <string name="wa_type_title">סוג שיחה בוואטסאפ</string>
+    <string name="wa_type_help">לפי הסימון של ההתראה עצמה: שיחה אישית או קבוצה. אם ההתראה לא מציינת, ההודעה עדיין מועברת.</string>
+    <string name="wa_direct">רק אישי</string>
+    <string name="wa_group">רק קבוצות</string>
+
+    <string name="quiet_title">שעות שקטות</string>
+    <string name="quiet_help">לפי השעון המקומי של הטלפון. חלון שחוצה חצות, למשל 22:00 עד 07:00, נתמך. אם שתי השעות זהות, החלון הוא כל היום.</string>
+    <string name="quiet_only">רק בשעות האלה</string>
+    <string name="quiet_pause">השהיה בשעות האלה</string>
+    <string name="quiet_start">התחלה</string>
+    <string name="quiet_end">סיום</string>
+    <string name="quiet_same">השעות זהות, ולכן החלון מכסה את כל היום.</string>
+
+    <string name="search_contacts">חיפוש אנשי קשר</string>
+    <string name="picker_title">בחירת אנשי קשר</string>
+    <string name="picker_done">סיום</string>
+    <string name="picker_cancel">ביטול</string>
+    <string name="no_contacts">אין אנשי קשר תואמים.</string>
+    <string name="contacts_permission_needed">צריך הרשאת אנשי קשר כדי לפתוח את הפנקס.</string>
+    <string name="dir_loading">טוען אנשי קשר…</string>
+    <string name="cd_monitoring">מתג ניטור</string>
+    <string name="cd_language">שפת האפליקציה</string>
+</resources>

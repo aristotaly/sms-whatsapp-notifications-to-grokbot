@@ -1,0 +1,12 @@
+# Changelog
+
+## 1.0.0
+
+First public release of notificationsToGrokbot.
+
+- Forwards incoming SMS and WhatsApp or WhatsApp Business notification previews as JSON to a webhook URL the user pastes.
+- Does not send, reply to, or delete messages.
+- English and Hebrew UI, with a System / English / עברית switch and right-to-left layout for Hebrew.
+- Optional filters: channels, contacts, address-book groups, unknown numbers, links, business senders, keywords, WhatsApp chat type, and quiet hours. Every filter is off until the user turns it on.
+- Bearer secret stored in EncryptedSharedPreferences. The webhook URL is empty until the user pastes one.
+- Sideload APK only. Not published on Google Play.
