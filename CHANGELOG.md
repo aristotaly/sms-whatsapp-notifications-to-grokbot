@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0
+
+- New app icon.
+- Uninstall v1.0.0 before installing v1.1.0. This build is signed with a different key, so it will not install over v1.0.0.
+
 ## 1.0.0
 
 First public release of notificationsToGrokbot.

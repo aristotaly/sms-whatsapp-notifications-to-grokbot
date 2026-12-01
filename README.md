@@ -1,5 +1,7 @@
 # notificationsToGrokbot
 
+![notificationsToGrokbot icon](docs/icon.png)
+
 Android app that forwards an SMS, or a WhatsApp / WhatsApp Business notification preview, as JSON to a Grok Bot routine webhook. It never sends, replies to, or deletes a message.
 
 The launcher name is **notificationsToGrokbot** in English and in Hebrew. The UI follows the phone language, and there is an in-app switch: System / English / עברית. Hebrew layout is right to left. A Hebrew copy of this guide is in [README.he.md](README.he.md).
@@ -44,7 +46,7 @@ notificationsToGrokbot cannot be installed from Google Play. Google Play’s SMS
 
 The menu names below are stock Android 8 and newer (Pixel / AOSP). Other phones use different labels for the same screens.
 
-1. On the phone, open the [GitHub Releases](https://github.com/kfirs/sms-whatsapp-notifications-to-grokbot/releases) page for this repository and download `notificationsToGrokbot-v1.0.0.apk`.
+1. On the phone, open the [GitHub Releases](https://github.com/kfirs/sms-whatsapp-notifications-to-grokbot/releases) page for this repository and download `notificationsToGrokbot-v1.1.0.apk`.
 2. Allow installation from the app that opens the file. On Android 8 and newer this is a per-app switch, not one switch for the whole phone. Open **Settings > Apps**, then the browser or file manager (for example Chrome, or Files) **> Install unknown apps > Allow from this source**. The first time you open the APK, Android shows this prompt on its own.
 3. Google Play Protect may warn **Unsafe app blocked** or **App scan recommended**. Tap **More details**, then **Install anyway**. If the screen offers **Scan app**, scan it and then install. Play Protect warns because the app is not from Google Play and because it asks for SMS and notification access. You can stop Play Protect from scanning under **Play Store > profile icon > Play Protect > Settings**, but it is better to leave scanning on and use **Install anyway**.
 4. On first launch:
@@ -52,7 +54,7 @@ The menu names below are stock Android 8 and newer (Pixel / AOSP). Other phones 
    - Grant notification access, so WhatsApp previews can be read. On stock Android: **Settings > Apps > Special app access > Notification access**, then turn notificationsToGrokbot on. Some phones put the same list under **Settings > Notifications**.
    - On Android 13 and newer, a sideloaded app cannot receive notification access until restricted settings are allowed. Open **App info** for notificationsToGrokbot, tap **⋮**, then **Allow restricted settings**. Go back and grant notification access.
    - Set battery to **Unrestricted**: **Settings > Apps > notificationsToGrokbot > App battery usage > Unrestricted**.
-5. To update, a newer APK signed with a different key will not install over the copy already on the phone. Uninstall notificationsToGrokbot, then install the new file. The APK attached to the GitHub release is signed with a one-off key that is not in this repository. `./gradlew assembleDebug` produces a debug-signed APK instead. There is no signing keystore in git.
+5. **Uninstall v1.0.0 before installing v1.1.0.** The two releases are signed with different keys, so Android will not install v1.1.0 over v1.0.0. The same applies to any later build signed with a different key: uninstall first, then install the new file. The APK attached to the GitHub release is signed with a one-off key that is not in this repository. `./gradlew assembleDebug` produces a debug-signed APK instead. There is no signing keystore in git.
 
 ### Manufacturer notes
 
