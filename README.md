@@ -38,18 +38,31 @@ Quotes, backslashes, and newlines in the text are escaped so the JSON stays vali
 5. Paste the URL, paste the Bearer secret, and save. The secret is stored with EncryptedSharedPreferences and is not written to logcat.
 6. Use **Send test**. That posts one sample event and ignores filters. Turn **Monitoring** on when you want real messages.
 
-## Install
+## Installing the APK
 
-The release file name is `notificationsToGrokbot-v1.0.0.apk`.
+notificationsToGrokbot cannot be installed from Google Play. Google Play’s SMS and Call Log permissions policy allows those permissions only for the default SMS or phone app. This app is neither, so sideloading the APK is the only way.
 
-On a Samsung phone:
+The menu names below are stock Android 8 and newer (Pixel / AOSP). Other phones use different labels for the same screens.
 
-1. Copy the APK to the phone.
-2. Allow install from unknown sources for the app that opens the file (Files, Chrome, or Gmail). On One UI: Settings → Security and privacy → Install unknown apps.
-3. Open the APK and install it.
-4. Grant the permissions below, paste the webhook URL and secret, turn off battery optimization, then turn monitoring on.
+1. On the phone, open the [GitHub Releases](https://github.com/kfirs/sms-whatsapp-notifications-to-grokbot/releases) page for this repository and download `notificationsToGrokbot-v1.0.0.apk`.
+2. Allow installation from the app that opens the file. On Android 8 and newer this is a per-app switch, not one switch for the whole phone. Open **Settings > Apps**, then the browser or file manager (for example Chrome, or Files) **> Install unknown apps > Allow from this source**. The first time you open the APK, Android shows this prompt on its own.
+3. Google Play Protect may warn **Unsafe app blocked** or **App scan recommended**. Tap **More details**, then **Install anyway**. If the screen offers **Scan app**, scan it and then install. Play Protect warns because the app is not from Google Play and because it asks for SMS and notification access. You can stop Play Protect from scanning under **Play Store > profile icon > Play Protect > Settings**, but it is better to leave scanning on and use **Install anyway**.
+4. On first launch:
+   - Grant the SMS permission when Android asks.
+   - Grant notification access, so WhatsApp previews can be read. On stock Android: **Settings > Apps > Special app access > Notification access**, then turn notificationsToGrokbot on. Some phones put the same list under **Settings > Notifications**.
+   - On Android 13 and newer, a sideloaded app cannot receive notification access until restricted settings are allowed. Open **App info** for notificationsToGrokbot, tap **⋮**, then **Allow restricted settings**. Go back and grant notification access.
+   - Set battery to **Unrestricted**: **Settings > Apps > notificationsToGrokbot > App battery usage > Unrestricted**.
+5. To update, a newer APK signed with a different key will not install over the copy already on the phone. Uninstall notificationsToGrokbot, then install the new file. The APK attached to the GitHub release is signed with a one-off key that is not in this repository. `./gradlew assembleDebug` produces a debug-signed APK instead. There is no signing keystore in git.
 
-The APK attached to a GitHub release is signed with a one-off release key that is **not** in this repository. A later build signed with a different key will not install over it; uninstall first. `./gradlew assembleDebug` produces a debug-signed APK instead. There is no signing keystore in git.
+### Manufacturer notes
+
+A Google Pixel needs nothing beyond the steps above. Other brands add their own blocks, and the labels change by model and software version. [dontkillmyapp.com](https://dontkillmyapp.com) lists the battery settings that stop a background app on each brand.
+
+- **Samsung (One UI 6 and newer).** If installation is blocked, turn **Auto Blocker** off for a moment (**Settings > Security and privacy > Auto Blocker**), install the APK, then turn Auto Blocker back on. To keep the monitor from being put to sleep, also add the app under **Settings > Battery and device care > Battery > Background usage limits > Never sleeping apps**.
+- **Xiaomi, Redmi, and POCO (MIUI / HyperOS).** Turn on **Autostart** for this app (the Security app, or **Settings > Apps > Manage apps > Autostart**). Set its battery saver to **No restrictions** (**Settings > Battery**, then the app, or **App battery saver**). The installer runs its own security scan before the install button is available. Wait until that scan finishes, then install.
+- **OnePlus, OPPO, and realme (ColorOS / OxygenOS).** Allow **background activity** and **auto-launch** for this app (**Settings > Apps >** the app **> Battery**, or **Auto-launch**).
+- **Huawei and Honor.** Open **Settings > Battery > App launch**, select the app, switch off automatic management, choose **Manage manually**, and turn on auto-launch, secondary launch, and run in background.
+- **Google Pixel.** No extra steps.
 
 ## Permissions
 
@@ -80,9 +93,9 @@ Every filter is off until you turn it on. Until then, messages on an enabled cha
 
 Each of those can be off, “do not forward”, or “only these”, except the channel switches, the contact lists, and the quiet-hours modes, which have their own on/off controls. The status screen shows which restrictions are on, and each recent row shows the categories that matched.
 
-## Samsung battery
+## Battery
 
-Turn off battery optimization for this app. On Galaxy, also open Settings → Battery → Background usage limits → Never sleeping apps, and add notificationsToGrokbot. A persistent notification stays up while monitoring is on.
+On stock Android, set this app to Unrestricted, as described in [Installing the APK](#installing-the-apk). Samsung, Xiaomi, OPPO, realme, and Huawei phones need the extra switches in the manufacturer notes there. [dontkillmyapp.com](https://dontkillmyapp.com) has the same list by brand. A persistent notification stays up while monitoring is on.
 
 ## Limitations
 
