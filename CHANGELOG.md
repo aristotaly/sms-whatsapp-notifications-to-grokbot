@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1
+
+- Thinner arrow in the app icon.
+- README demo GIF.
+- Signed with the same key as v1.1.0, so that version updates in place. Uninstall v1.0.0 first if it is still installed.
+
 ## 1.1.0
 
 - New app icon.
