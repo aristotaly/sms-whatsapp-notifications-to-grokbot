@@ -5,6 +5,9 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Telephony
 import io.github.kfirs.notificationstogrokbot.MonitorApp
+import io.github.kfirs.notificationstogrokbot.notify.ForwardedSms
+import io.github.kfirs.notificationstogrokbot.notify.WaListenerService
+import io.github.kfirs.notificationstogrokbot.pipeline.Outcome
 import kotlinx.coroutines.launch
 
 /**
@@ -24,7 +27,11 @@ class SmsReceiver : BroadcastReceiver() {
                     val body = parts.joinToString(separator = "") { it.messageBody.orEmpty() }
                     if (body.isBlank()) return@forEach
                     val at = parts.firstOrNull()?.timestampMillis ?: System.currentTimeMillis()
-                    app.graph.ingress.onSms(from, body, at)
+                    val outcome = app.graph.ingress.onSms(from, body, at)
+                    if (outcome == Outcome.FORWARDED && app.graph.repo.settings.value.removeAfterForward) {
+                        ForwardedSms.add(body)
+                        WaListenerService.instance?.sweepSms()
+                    }
                 }
             } finally {
                 pending.finish()

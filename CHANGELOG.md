@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.0
+
+- WhatsApp group names are collected from notifications (also for held messages) into a list on the Filters screen. Each group can be marked Forward or Block, with modes Off, Block selected and Only selected. Direct chats are unaffected.
+- Address-book group chips are no longer duplicated per account.
+
+## 1.2.1
+
+- WhatsApp group messages carry the group name: the payload gains `group`, `sender` and `chat` (`from` and `contact` are unchanged).
+- The webhook secret and URL are cleaned of spaces, line breaks and a pasted "Bearer " prefix.
+- Send test and the log show the HTTP status and the start of the response body.
+
+## 1.2.0
+
+- Optional "Remove notification after forwarding" (default on): dismisses a WhatsApp or SMS notification only after every message in it was forwarded with HTTP 2xx. All new lines of a busy chat are forwarded, not only the last one.
+
 ## 1.1.1
 
 - Thinner arrow in the app icon.
