@@ -162,20 +162,6 @@ class MonitorViewModel(app: Application) : AndroidViewModel(app) {
         update { it.copy(keywords = it.keywords - phrase) }
     }
 
-    fun toggleGroup(allow: Boolean, id: Long) {
-        update { settings ->
-            if (allow) {
-                val ids = settings.allowGroupIds.toMutableList()
-                if (!ids.remove(id)) ids.add(id)
-                settings.copy(allowGroupIds = ids)
-            } else {
-                val ids = settings.blockGroupIds.toMutableList()
-                if (!ids.remove(id)) ids.add(id)
-                settings.copy(blockGroupIds = ids)
-            }
-        }
-    }
-
     fun setWaGroupMode(mode: WaGroupMode) = update { it.copy(waGroupMode = mode) }
 
     /** Tapping the selected choice again clears it. */

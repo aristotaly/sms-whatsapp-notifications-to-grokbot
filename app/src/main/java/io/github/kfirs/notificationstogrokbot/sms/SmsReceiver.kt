@@ -29,7 +29,12 @@ class SmsReceiver : BroadcastReceiver() {
                     val at = parts.firstOrNull()?.timestampMillis ?: System.currentTimeMillis()
                     val outcome = app.graph.ingress.onSms(from, body, at)
                     if (outcome == Outcome.FORWARDED && app.graph.repo.settings.value.removeAfterForward) {
-                        ForwardedSms.add(body)
+                        val names = try {
+                            listOfNotNull(app.graph.contacts.displayNameFor(from, app.graph.contacts.loadBook()).ifEmpty { null })
+                        } catch (_: Exception) {
+                            emptyList()
+                        }
+                        ForwardedSms.add(body, from, names)
                         WaListenerService.instance?.sweepSms()
                     }
                 }

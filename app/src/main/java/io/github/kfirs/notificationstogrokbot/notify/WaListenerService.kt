@@ -12,17 +12,12 @@ import io.github.kfirs.notificationstogrokbot.filter.WHATSAPP_PACKAGE
 import io.github.kfirs.notificationstogrokbot.pipeline.Outcome
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Reads WhatsApp notification text only. No unofficial API, no database access,
  * and no accessibility service.
  */
 class WaListenerService : NotificationListenerService() {
-    private val locks = ConcurrentHashMap<String, Mutex>()
-
     override fun onListenerConnected() {
         instance = this
     }
@@ -75,15 +70,12 @@ class WaListenerService : NotificationListenerService() {
      */
     private suspend fun forwardAndRemove(app: MonitorApp, posted: StatusBarNotification, attempt: Int) {
         val key = posted.key ?: return
-        var retry = false
-        locks.getOrPut(key) { Mutex() }.withLock {
-            val current = if (attempt == 0) posted else activeFor(key) ?: return
-            val chat = WaParse.parse(rawOf(current)) ?: return
-            val state = states.getOrPut(key) { ChatState() }
-            state.touched = System.currentTimeMillis()
-            trimStates()
+        val retry = states.withState(key) { state ->
+            val current = if (attempt == 0) posted else activeFor(key) ?: return@withState false
+            val chat = WaParse.parse(rawOf(current)) ?: return@withState false
             val lines = chat.lines
             var allSent = lines.isNotEmpty()
+            var failed = false
             for (line in lines) {
                 if (line.sig in state.sent) continue
                 if (line.sig in state.skipped) {
@@ -105,15 +97,16 @@ class WaListenerService : NotificationListenerService() {
                         state.skipped += line.sig
                         allSent = false
                     }
-                    Outcome.DISABLED -> return
+                    Outcome.DISABLED -> return@withState false
                     Outcome.FAILED -> {
                         allSent = false
-                        retry = true
+                        failed = true
                         break
                     }
                 }
             }
-            if (allSent && !retry) cancelIfUnchanged(current, state)
+            if (allSent && !failed) cancelIfUnchanged(current, state)
+            failed
         }
         if (retry && attempt < RETRY_DELAYS_MS.size) {
             delay(RETRY_DELAYS_MS[attempt])
@@ -170,7 +163,8 @@ class WaListenerService : NotificationListenerService() {
         }
         active.filter { it.packageName == pkg && !it.isSummary() && it.isClearable }.forEach { sbn ->
             val lines = noticeLines(sbn)
-            if (lines.isNotEmpty() && lines.all { ForwardedSms.covers(it.text) }) cancelAndTidy(sbn)
+            val title = rawOf(sbn).title
+            if (lines.isNotEmpty() && lines.all { ForwardedSms.covers(it.text, it.sender ?: title) }) cancelAndTidy(sbn)
         }
     }
 
@@ -186,34 +180,15 @@ class WaListenerService : NotificationListenerService() {
         null
     }
 
-    private class ChatState {
-        val sent = LinkedHashSet<String>()
-        val skipped = LinkedHashSet<String>()
-        var touched = System.currentTimeMillis()
-    }
-
     companion object {
         private val packages = setOf(WHATSAPP_PACKAGE, WHATSAPP_BUSINESS_PACKAGE)
         private val RETRY_DELAYS_MS = longArrayOf(20_000L, 90_000L)
-        private const val MAX_KEYS = 200
-        private const val MAX_SIGS = 80
-
         /** Kept in memory after a notification is removed: WhatsApp may re-post old unread lines. */
-        private val states = ConcurrentHashMap<String, ChatState>()
+        private val states = ChatStates()
 
         @Volatile
         var instance: WaListenerService? = null
             private set
-
-        private fun trimStates() {
-            for (state in states.values) {
-                while (state.sent.size > MAX_SIGS) state.sent.remove(state.sent.first())
-                while (state.skipped.size > MAX_SIGS) state.skipped.remove(state.skipped.first())
-            }
-            if (states.size > MAX_KEYS) {
-                states.entries.sortedBy { it.value.touched }.take(states.size - MAX_KEYS).forEach { states.remove(it.key) }
-            }
-        }
 
         private fun StatusBarNotification.isSummary(): Boolean =
             notification?.flags?.and(Notification.FLAG_GROUP_SUMMARY) != 0

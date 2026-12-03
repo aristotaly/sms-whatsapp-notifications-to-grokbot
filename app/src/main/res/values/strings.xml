@@ -127,7 +127,7 @@
     <string name="channel_sms">SMS</string>
     <string name="channel_wa">WhatsApp and WhatsApp Business</string>
     <string name="remove_title">Dismiss after forwarding</string>
-    <string name="remove_help">A notification is removed only after every message in it reached the webhook (HTTP 2xx). The message stays in WhatsApp and in your messaging app. Held, filtered, or failed messages keep their notification. SMS notifications from the default messaging app are removed too, when the app shows the text.</string>
+    <string name="remove_help">Off by default. When on, a notification is removed only after every message in it reached the webhook (HTTP 2xx). The message stays in WhatsApp and in your messaging app. Held, filtered, or failed messages keep their notification. SMS notifications from the default messaging app are removed too, when the app shows the text.</string>
     <string name="remove_toggle">Remove notification after forwarding</string>
     <string name="channels_help">Both channels stay on until you turn one off.</string>
 

@@ -81,7 +81,7 @@ data class MonitorSettings(
     val monitorEnabled: Boolean = false,
     val smsEnabled: Boolean = true,
     val whatsappEnabled: Boolean = true,
-    val removeAfterForward: Boolean = true,
+    val removeAfterForward: Boolean = false,
     val unknownMode: TriMode = TriMode.OFF,
     val linksMode: TriMode = TriMode.OFF,
     val businessMode: TriMode = TriMode.OFF,
